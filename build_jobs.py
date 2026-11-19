@@ -33,7 +33,8 @@ with ThreadPoolExecutor(4) as ex:
     res = list(ex.map(fetch_group, groups))
 seen = {}
 for r in res:
-    for j in r: seen[j["externalPath"]] = j
+    for j in r:
+        if "externalPath" in j: seen[j["externalPath"]] = j
 jobs = list(seen.values())
 assert len(jobs) >= 0.9 * first["total"], "incomplete job list, not publishing"
 
